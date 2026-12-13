@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #f8fafc;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.neon-card-border {
+  border: 1px solid rgba(0, 180, 255, 0.58);
+  box-shadow: 0 0 14px rgba(0, 180, 255, 0.16), inset 0 0 10px rgba(0, 180, 255, 0.05);
+}
+
+.neon-card-border:hover {
+  border-color: rgba(0, 212, 255, 0.9);
+  box-shadow: 0 0 20px rgba(0, 180, 255, 0.3), inset 0 0 12px rgba(0, 180, 255, 0.08);
+}
+
+.electric-glow {
+  box-shadow: 0 0 18px rgba(0, 163, 255, 0.45);
+}
+
+.electric-glow-hover:hover {
+  box-shadow: 0 0 24px rgba(0, 195, 255, 0.65);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

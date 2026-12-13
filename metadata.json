@@ -1,0 +1,6 @@
+{
+  "name": "RH GADGET POINT",
+  "description": "RH GADGET POINT — SMART TECH • BETTER LIFE. Premium futuristic gadget store with bilingual checkout, WhatsApp ordering, and full admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Storefront gadget product with pricing, stock, and display flags",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "stockCount": { "type": "integer" },
+        "stockStatus": { "type": "string", "enum": ["in_stock", "low_stock", "out_of_stock"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "specs": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "isFeatured": { "type": "boolean" },
+        "isHotDeal": { "type": "boolean" },
+        "isLatest": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name", "sku", "categoryId", "price", "oldPrice", "discountPercent",
+        "stockCount", "stockStatus", "description", "specs", "imageUrl",
+        "isFeatured", "isHotDeal", "isLatest", "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Gadget category displayed on homepage and filter bar",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "displayOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "imageUrl", "displayOrder", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage promotional hero slider banner",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "ctaText": { "type": "string", "maxLength": 50 },
+        "targetCategory": { "type": "string", "maxLength": 128 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "subtitle", "ctaText", "targetCategory", "imageUrl",
+        "isActive", "displayOrder", "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public store configuration and WhatsApp order routing number",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 120 },
+        "whatsappNumber": { "type": "string", "minLength": 10, "maxLength": 15, "pattern": "^[0-9]{10,15}$" },
+        "contactPhone": { "type": "string", "maxLength": 30 },
+        "contactEmail": { "type": "string", "maxLength": 120 },
+        "storeAddress": { "type": "string", "maxLength": 300 },
+        "deliveryFeeDhaka": { "type": "number" },
+        "deliveryFeeOutside": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "serviceHours": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeName", "tagline", "whatsappNumber", "contactPhone", "contactEmail",
+        "storeAddress", "deliveryFeeDhaka", "deliveryFeeOutside",
+        "freeDeliveryThreshold", "serviceHours", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer gadget order with shipping info and admin-controlled status",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "fullAddress": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "customerEmail": { "type": "string", "maxLength": 120 },
+        "items": { "type": "array" },
+        "totalQuantity": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"]
+        },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode", "userId", "customerName", "mobileNumber", "district", "area",
+        "fullAddress", "customerEmail", "items", "totalQuantity", "subtotal",
+        "deliveryCharge", "totalAmount", "status", "adminNote", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog of gadgets; writable only by authorized verified admin"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable gadget categories; writable only by authorized verified admin"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Publicly readable hero banners; writable only by authorized verified admin"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store settings including WhatsApp order number; writable only by authorized verified admin"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders readable only by order owner or verified admin; status updates restricted to admin"
+    }
+  }
+}
